@@ -1,0 +1,302 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+    color: #333333;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+/* Header */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 400;
+    color: #222222;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-admin-link {
+    text-decoration: none;
+    color: #333333;
+    background: #f8f9fa;
+    border: 1px solid #dcdcdc;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.btn-admin-link:hover {
+    border-color: #333333;
+    background: #eeeeee;
+}
+
+.btn-view-cart {
+    background: #fff;
+    border: 1px solid #dcdcdc;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.btn-view-cart:hover {
+    border-color: #e5c100;
+    background-color: #fffdf0;
+}
+
+/* Lưới sản phẩm */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.product-card {
+    border: 1px solid #e0e0e0;
+    padding: 8px 8px 12px 8px;
+    text-align: center;
+    background-color: #ffffff;
+    transition: box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.product-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 1px solid #eeeeee;
+    margin-bottom: 10px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.03);
+}
+
+.product-name {
+    font-size: 15px;
+    font-weight: 400;
+    color: #333333;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.product-price {
+    font-size: 14px;
+    color: #444444;
+    margin-bottom: 10px;
+}
+
+/* Nút thêm vào giỏ hàng viền vàng */
+.btn-add-cart {
+    background-color: #ffffff;
+    border: 1px solid #e5c100;
+    color: #111111;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.btn-add-cart:hover {
+    background-color: #e5c100;
+    color: #ffffff;
+}
+
+/* Toast thông báo */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background-color: #222222;
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+/* Modal chung (Giỏ hàng & Admin) */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: #fff;
+    width: 90%;
+    max-width: 550px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.modal-header, .modal-footer {
+    padding: 14px 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-footer {
+    border-bottom: none;
+    border-top: 1px solid #eee;
+}
+
+.close-modal {
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.modal-body {
+    padding: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f2f2f2;
+    font-size: 14px;
+}
+
+.btn-remove {
+    background: none;
+    border: none;
+    color: #d9534f;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.btn-danger, .btn-primary, .btn-secondary, .btn-edit, .btn-delete {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-danger, .btn-delete { background: #dc3545; color: #fff; }
+.btn-primary { background: #28a745; color: #fff; margin-left: 6px; }
+.btn-secondary { background: #6c757d; color: #fff; }
+.btn-edit { background: #e5c100; color: #111111; margin-right: 6px; }
+
+/* Bảng Admin */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #e0e0e0;
+    background: #ffffff;
+}
+
+.admin-table th, .admin-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #eeeeee;
+    text-align: left;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.admin-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+.admin-thumb {
+    width: 50px;
+    height: 66px;
+    object-fit: cover;
+    border: 1px solid #e0e0e0;
+    border-radius: 3px;
+}
+
+/* Form trong Modal Admin */
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="file"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #dcdcdc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Responsive cho tablet và điện thoại */
+@media (max-width: 992px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 576px) {
+    .product-grid { grid-template-columns: 1fr; }
+}

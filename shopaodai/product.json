@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "name": "Áo dài thêu họa tiết vtc",
+        "price": 122000,
+        "image": "sp1.jpg"
+    },
+    {
+        "id": 2,
+        "name": "Áo dài truyền thống",
+        "price": 400000,
+        "image": "sp2.jpg"
+    },
+    {
+        "id": 3,
+        "name": "Áo dài",
+        "price": 350000,
+        "image": "sp3.jpg"
+    },
+    {
+        "id": 4,
+        "name": "Áo dài hiện đại",
+        "price": 564000,
+        "image": "sp4.jpg"
+    }
+]
